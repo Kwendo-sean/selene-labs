@@ -3,35 +3,34 @@ import { site } from "@/content/site";
 import { Reveal } from "./Reveal";
 
 /**
- * The positioning, as a full-bleed electric blue block.
+ * The evidence for the claim made under the hero, as a full-bleed electric
+ * blue block.
  *
- * The only way to make a section feel like a different room is to change the
- * ground entirely, so this one is full-bleed volt and the lines stack into a
- * solid field of type.
+ * The only way to make a section feel like a different room is to change
+ * the ground entirely, so this one is full-bleed volt.
  *
- * The lines come from site.statementLines. They used to be written here,
- * while site.statement held a different sentence that fed the OG image alt
- * and the JSON-LD slogan — so the headline a reader saw and the slogan a
- * crawler read were two different claims. One source now.
+ * It used to open with "Built for the real world." and close with the
+ * sign-off, with the pillars in between. Both of those moved up to join
+ * the rest of the positioning copy under the hero, where the argument they
+ * belong to is now made in one piece. What is left is the part that was
+ * always doing its own work: three specific, checkable claims.
+ *
+ * "The through-line" carries the heading now. It is an h2 rather than a
+ * plain label so the section still has a heading in the outline — it is
+ * styled small, but structurally it is what the pillars hang from.
  */
 export function Statement() {
-  const lines = site.statementLines;
-
+  /* The vertical padding is tighter than it was. It was set when a display
+     headline and a sign-off bracketed the pillars; with only three short
+     columns left, that much air read as a section whose heading had failed
+     to load rather than as a deliberate band. */
   return (
-    <section className="bg-volt px-6 py-20 md:px-12 md:py-28">
+    <section className="bg-volt px-6 py-14 md:px-12 md:py-20">
       <Reveal>
-        <p className="label mb-10 !text-onvolt/70">The through-line</p>
+        <h2 className="label !text-onvolt/70">The through-line</h2>
       </Reveal>
 
-      <h2 className="display heading-xl text-onvolt">
-        {lines.map((line, i) => (
-          <Reveal key={line} variant="mask" delay={i * 0.08}>
-            <span className="block whitespace-nowrap">{line}</span>
-          </Reveal>
-        ))}
-      </h2>
-
-      <div className="mt-16 grid gap-px border-t border-onvolt/25 md:grid-cols-3">
+      <div className="mt-10 grid gap-px border-t border-onvolt/25 md:grid-cols-3">
         {site.pillars.map((pillar, i) => (
           <Reveal key={pillar.k} delay={0.1 + i * 0.07}>
             <div className="border-onvolt/25 py-8 md:border-r md:pr-8 md:last:border-r-0">
@@ -46,15 +45,6 @@ export function Statement() {
           </Reveal>
         ))}
       </div>
-
-      {/* The conclusion the three pillars are evidence for. Set in the
-          display face rather than as body copy so it closes the block
-          instead of trailing off it. */}
-      <Reveal delay={0.3}>
-        <p className="display mt-14 max-w-[26ch] text-[clamp(1.5rem,2.6vw,2.25rem)] text-onvolt">
-          {site.signoff}
-        </p>
-      </Reveal>
     </section>
   );
 }

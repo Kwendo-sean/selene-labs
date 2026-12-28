@@ -112,26 +112,62 @@ export function Opening() {
         </>
       )}
 
-      {/* Two paragraphs, not one. The first is a plain statement of what
-          the company is and wants to be read on its own; the second is the
-          claim it supports. Run together they became a single long breath
-          and the label got lost inside it. Each rises on its own beat. */}
-      <div className="mx-auto max-w-[62ch] px-6 py-16 text-center md:px-12 md:py-20">
-        {site.intro.map((para, i) => (
+      {/* The whole positioning statement, in the order it was written:
+          headline, what the studio is, what it builds, how the work
+          starts, what that produces, and the line it signs off on.
+
+          It used to be split three ways — headline and sign-off in the
+          blue block further down, the two intro paragraphs here, the two
+          method paragraphs down in the studio section. Each piece read
+          fine alone and the argument never assembled, because the reader
+          met the conclusion several screens before the reasoning.
+
+          Left-aligned, not centred as the two paragraphs were. Centring
+          is survivable for one short paragraph; across five it gives both
+          edges a ragged margin and the eye loses the line start on every
+          return. The column stays centred on the page, the text does not. */}
+      <div className="mx-auto max-w-[68ch] px-6 py-20 md:px-12 md:py-28">
+        <motion.h2
+          className="display heading-xl text-ink"
+          initial={reduced ? false : { opacity: 0, y: 18 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 1, delay: 0.35, ease: [0.16, 1, 0.3, 1] }}
+        >
+          {site.statementLines.map((line) => (
+            <span key={line} className="block">
+              {line}
+            </span>
+          ))}
+        </motion.h2>
+
+        {[...site.intro, ...site.method].map((para, i) => (
           <motion.p
-            key={i}
-            className={`leading-relaxed text-ink-2 ${i > 0 ? "mt-5" : ""}`}
+            key={para}
+            className={`max-w-[58ch] leading-relaxed text-ink-2 ${
+              i === 0 ? "mt-10" : "mt-5"
+            }`}
             initial={reduced ? false : { opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{
               duration: 0.9,
-              delay: 0.4 + i * 0.1,
+              delay: 0.5 + i * 0.08,
               ease: [0.16, 1, 0.3, 1],
             }}
           >
             {para}
           </motion.p>
         ))}
+
+        {/* Set in the display face so it closes the argument rather than
+            trailing off the end of it as a fifth body paragraph. */}
+        <motion.p
+          className="display mt-12 max-w-[24ch] text-[clamp(1.5rem,2.8vw,2.25rem)] text-ink"
+          initial={reduced ? false : { opacity: 0, y: 14 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.9, delay: 0.85, ease: [0.16, 1, 0.3, 1] }}
+        >
+          {site.signoff}
+        </motion.p>
       </div>
 
       {/* ── Cover band ──────────────────────────────────────────────

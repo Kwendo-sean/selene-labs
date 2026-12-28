@@ -24,22 +24,11 @@ export function Studio() {
 
       <div className="mt-12 grid gap-10 md:grid-cols-12">
         <Reveal delay={0.08} className="md:col-span-5">
-          {/* The method, not the roster. What this section was missing was
-              any account of how the work actually starts — it went straight
-              from "we are a product studio" to two names.
-
-              Two paragraphs, because they are two moves: understand the
-              conditions, then build for them. Run together as one sentence
-              the turn between them disappeared. Copy lives in site.ts. */}
-          {site.method.map((para, i) => (
-            <p
-              key={i}
-              className={`max-w-[52ch] leading-relaxed text-ink-2 ${i > 0 ? "mt-5" : ""}`}
-            >
-              {para}
-            </p>
-          ))}
-          <p className="mt-5 max-w-[52ch] leading-relaxed text-ink-2">
+          {/* The method paragraphs that used to open this section now sit
+              under the hero with the rest of the positioning copy. What
+              stays is the part that is about these two people rather than
+              about the work in general. */}
+          <p className="max-w-[52ch] leading-relaxed text-ink-2">
             We do all of it ourselves. The five products above are live, in
             the hands of real users, and maintained by the same two people
             who shipped them.
