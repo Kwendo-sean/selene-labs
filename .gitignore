@@ -1,0 +1,47 @@
+# ─── Node / Next ───────────────────────────────────────────────────────────
+node_modules/
+.next/
+out/
+build/
+*.tsbuildinfo
+next-env.d.ts
+
+# ─── Python ────────────────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# ─── Secrets ───────────────────────────────────────────────────────────────
+# The outreach agent holds an email-sending credential and an LLM key. A leak
+# here means someone else sends mail as selenos.world — which, because the
+# same domain carries StudyOS's password resets and receipts, is a problem for
+# the app too, not just this site.
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials.json
+
+# ─── Prospect data ─────────────────────────────────────────────────────────
+# Personal data about real people. Never in git.
+agent/data/
+# `selene report` renders prospects' names, employers and email addresses
+# into this file. It is generated output and it is personal data; both
+# reasons are enough on their own.
+report.html
+*.sqlite
+*.sqlite3
+*.db
+
+# ─── Local ─────────────────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log

@@ -1,0 +1,227 @@
+/**
+ * The whole editable surface of the site.
+ *
+ * Every line of copy here was taken from the products' own live pages rather
+ * than invented, so the studio and the products say the same thing. Where a
+ * value still needs Sean's input it is marked TODO and nothing is guessed —
+ * an invented job title or a wrong booking link is worse than a visible gap.
+ */
+
+export type Project = {
+  /** Chapter number, printed. */
+  index: string;
+  name: string;
+  /** The product's own headline. Used as the chapter's pull-quote. */
+  line: string;
+  /** Two or three sentences. Plain, concrete, no adjectives doing the work. */
+  body: string;
+  /** Printed as a technical label. One or two words. */
+  sector: string;
+  year: string;
+  status: "Live" | "In build" | "Archived";
+  href: string;
+  /** Host shown to the reader instead of the full URL. */
+  display: string;
+  /**
+   * Art for the chapter, in /public/work/. The editorial layout depends on
+   * these; with none, the page reads as empty rather than confident.
+   * Null renders a marked placeholder rather than a broken image.
+   */
+  image: string | null;
+  /** Required whenever image is set. Describes the screenshot, not the product. */
+  alt?: string;
+};
+
+export const projects: Project[] = [
+  {
+    index: "01",
+    name: "Selene StudyOS",
+    line: "Your academic life, organised and automated.",
+    body: "An AI study operating system for university students. It tracks assignments and exams, builds focus plans around what is actually due, answers questions about a student's own coursework, and automates the routine of revising. Built for Kenyan universities first.",
+    sector: "Education",
+    year: "2026",
+    status: "Live",
+    href: "https://study.selenos.world/",
+    display: "study.selenos.world",
+    image: "/work/01-studyos.jpg",
+    alt: "A stack of past papers and an open notebook on a desk under a single lamp",
+  },
+  {
+    index: "02",
+    name: "WaterSense AI",
+    line: "Intelligence for every drop.",
+    body: "Real-time intelligence for water systems, built for the people responsible for keeping them safe. Readings from the network become something an operator can act on rather than a dashboard they have to interpret.",
+    sector: "Water",
+    year: "2026",
+    status: "Live",
+    href: "https://watersense.selenos.world/",
+    display: "watersense.selenos.world",
+    image: "/work/02-watersense.jpg",
+    alt: "A weathered brass water meter on a galvanised pipe",
+  },
+  {
+    index: "03",
+    name: "Agriculture Records",
+    line: "Every kilo weighed. Every farmer paid.",
+    body: "Records for farms, cooperatives and produce aggregators — deliveries in, stock, production, sales, and what everybody is owed. The design starts from what must never happen: nobody is paid twice for the same delivery, and a weight cannot be quietly changed after the fact.",
+    sector: "Agriculture",
+    year: "2026",
+    status: "Live",
+    href: "https://agriculturerp.selenos.world/",
+    display: "agriculturerp.selenos.world",
+    image: "/work/03-agriculture.jpg",
+    alt: "A sack of produce hanging from a spring scale against an open sky",
+  },
+  {
+    index: "04",
+    name: "LocBot",
+    line: "A camera that thinks.",
+    body: "Point it at a place and it returns structured field intelligence and a decision. Cheap eyes on the ground, expensive reasoning behind them — local vision models paired with Claude. No signal is not a dead end.",
+    sector: "Field vision",
+    year: "2026",
+    status: "Live",
+    href: "https://locbotai.predictiveanalyticslab.ai/",
+    display: "locbotai.predictiveanalyticslab.ai",
+    image: "/work/04-locbot.jpg",
+    alt: "A weatherproof camera housing bolted to a steel pole, lens catching the light",
+  },
+  {
+    index: "05",
+    name: "KanairoXO",
+    line: "Meet. Connect. Experience.",
+    body: "The Nairobi app for meeting people with intention, booking the date rather than talking about it, and finding what is actually on in the city. Shipped with a venue and events side for the people running the night.",
+    sector: "Consumer",
+    year: "2026",
+    status: "Live",
+    href: "https://kanairoxo.com/",
+    display: "kanairoxo.com",
+    image: "/work/05-kanairoxo.jpg",
+    alt: "An outdoor night party, dancers backlit with their arms raised",
+  },
+];
+
+export type Person = {
+  name: string;
+  /** TODO(sean): roles. Rendered only when set — a name alone reads fine. */
+  role?: string;
+};
+
+export const people: Person[] = [
+  { name: "Sean Kwendo" },
+  { name: "Alfred Muriu" },
+];
+
+export const site = {
+  name: "Selene Labs",
+  city: "Nairobi",
+  country: "Kenya",
+
+  /**
+   * The positioning line. Drawn from what the five products have in common:
+   * LocBot works offline, WaterSense runs on live infrastructure, Agriculture
+   * Records works at the gate of a cooperative.
+   */
+  statement: "We build software that works.",
+
+  intro:
+    "Selene Labs is a product studio in Nairobi. We design and build AI software for real conditions — water networks, cooperative weighbridges, lecture halls, and the city at night. Five products in the field.",
+
+  /**
+   * TODO(sean): the real booking link. Until this is replaced the CTA renders
+   * in a disabled state rather than sending anyone to a 404 — see Engage.tsx.
+   */
+  bookingUrl: null as string | null,
+  bookingLabel: "Book a call",
+
+  /**
+   * A real inbox, deliberately.
+   *
+   * hello@selenos.world would need MX records, a forwarding service and
+   * something to watch it. The domain's mail is not set up and does not
+   * need to be: a mailto: to an address someone actually reads is the
+   * version where a message from a prospective client cannot go missing.
+   * Swap this for a domain address the day that domain has a mailbox
+   * behind it, not before.
+   */
+  email: "seankwendo23@gmail.com",
+
+  /**
+   * The full-bleed plate under the masthead.
+   *
+   * ART DIRECTION — classical Greek against African heritage.
+   *
+   * Selene is the Greek goddess of the moon; the studio is Kenyan. So the
+   * imagery runs both at once: marble busts, columns, drapery, carved relief
+   * — set against Kenyan material culture, textile, beadwork, carved wood,
+   * landscape. Not one then the other; the same frame holding both.
+   *
+   * Every plate goes through the dither (see .dither in globals.css), which
+   * crushes to two tones and screens with a halftone. That treatment is what
+   * makes marble and beadwork read as one material instead of two stock
+   * photos stapled together — so shoot or source for FORM and CONTRAST, not
+   * colour. High contrast, strong single light source, lots of black.
+   *
+   * Until a source is set, a flat blue screened field stands in. See
+   * Plate.tsx.
+   */
+  /**
+   * Media knocked out of the wordmark. See Wordmark.tsx.
+   *
+   * heroImage  — fills the letterforms via background-clip. A high-contrast,
+   *              heavily textured frame works best: inside letters you read
+   *              material, not subject. Marble, carved wood, weathered stone.
+   * heroVideo  — when set, takes over and the image becomes its poster. Keep
+   *              it short, silent, looping and almost still: motion inside
+   *              letterforms reads as noise if the camera moves much.
+   */
+  heroImage: "/work/hero-poster.jpg" as string | null,
+  heroVideo: "/work/hero.mp4" as string | null,
+
+  coverPlates: [
+    {
+      src: "/work/cover-1-aphrodite.jpg",
+      alt: "Head of Aphrodite, Roman marble \u2014 Cleveland Museum of Art, CC0",
+    },
+    {
+      src: "/work/cover-2-helmet-mask.jpg",
+      alt: "Helmet Mask, Bamana-style, Mali \u2014 Cleveland Museum of Art, CC0",
+    },
+    {
+      src: "/work/cover-3-kouros.jpg",
+      alt: "Torso of a Kouros, Greek Archaic period \u2014 Cleveland Museum of Art, CC0",
+    },
+    {
+      src: "/work/cover-4-snuff-container.jpg",
+      alt: "Snuff Container, South Africa \u2014 Cleveland Museum of Art, CC0",
+    },
+  ],
+
+
+  /**
+   * The three claims under the statement. Drawn from what the five products
+   * have in common rather than from a list of services.
+   */
+  pillars: [
+    {
+      k: "01",
+      h: "Built for the field",
+      p: "Weighbridges, water networks, lecture halls, cameras with no signal. The constraint comes first and the software is shaped around it.",
+    },
+    {
+      k: "02",
+      h: "Shipped, not pitched",
+      p: "Five products are live and in the hands of real users. Everything on this page is something you can open right now.",
+    },
+    {
+      k: "03",
+      h: "Run by the people who built it",
+      p: "No subcontractors, no handover. The two of us design it, build it, and keep it running.",
+    },
+  ],
+
+  /**
+   * Not a registered company yet, so the colophon says "Selene Labs" and
+   * nothing more. No "Ltd", no company number, no invented registration.
+   */
+  legalName: "Selene Labs",
+};

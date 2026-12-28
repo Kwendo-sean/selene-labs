@@ -1,0 +1,280 @@
+@import "tailwindcss";
+
+/* ───────────────────────────────────────────────────────────────────────────
+   Selene Labs
+
+   Reference: nousresearch.com. Reading it properly, the things that make it
+   work are specific and none of them are "dark mode with a glow":
+
+     · Midnight NAVY, not neutral black. There is blue in the ground itself.
+     · CREAM type, not white. Warm against the cold ground.
+     · Display type that bleeds edge to edge — the words touch both margins.
+     · Full-bleed colour blocks: navy, then electric blue, then navy.
+     · 1-bit dithered halftone duotone imagery, everywhere. The signature.
+
+   Things deliberately NOT here, because they are what made the first attempt
+   look machine-made: blurred colour glows, decorative gridlines, scanline
+   overlays, and anything rounded.
+   ─────────────────────────────────────────────────────────────────────────── */
+
+@theme {
+  /* Ground — a cool near-white. Not pure #fff, which reads as an unstyled
+     document, and not the warm cream StudyOS uses, so the two sites never
+     look like the same surface. */
+  --color-page: #f7f7f5;
+  --color-page-2: #ececE8;
+
+  --color-ink: #0e0e10;
+  --color-ink-2: #55555e;
+  --color-ink-3: #9a9aa2;
+
+  /* The blue. Full-bleed blocks use it as a GROUND, not as an accent — the
+     page inverts into it rather than decorating with it. */
+  --color-volt: #1a1aee;
+  --color-volt-deep: #0000f2;
+
+  /* Type on a blue ground. */
+  --color-onvolt: #ffffff;
+
+  --color-line: rgba(14, 14, 16, 0.16);
+
+  --font-display: var(--font-display-face), "Arial Narrow", sans-serif;
+  --font-body: var(--font-body-face), "Helvetica Neue", Helvetica, sans-serif;
+  --font-mono: var(--font-mono-face), ui-monospace, "SF Mono", monospace;
+}
+
+@layer base {
+  /* Lenis drives scrolling; CSS smooth-scroll would fight it. */
+  html {
+    scroll-behavior: auto;
+  }
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+    }
+  }
+
+  body {
+    background-color: var(--color-page);
+    color: var(--color-ink);
+    font-family: var(--font-body);
+    font-feature-settings: "kern", "liga", "tnum";
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection {
+    background-color: var(--color-volt);
+    color: var(--color-onvolt);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-volt);
+    outline-offset: 2px;
+  }
+}
+
+@layer utilities {
+  .label {
+    font-family: var(--font-mono);
+    font-size: 0.625rem;
+    font-weight: 400;
+    /* Martian Mono is wide by design; the usual 0.16em on top of that makes
+       a short label run half a column. */
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--color-ink-2);
+  }
+
+  /* Ultra-condensed caps. Light weight at huge sizes: a heavy condensed face
+     at 20vw turns into a wall and loses the drawn, engineered quality. */
+  .display {
+    font-family: var(--font-display);
+    font-weight: 400;
+    line-height: 0.86;
+    letter-spacing: -0.02em;
+    text-transform: uppercase;
+    /* The condensed cut. wdth is what lets a headline span the viewport
+       without resorting to a separate ultra-condensed family. */
+    font-variation-settings:
+      "wdth" 75,
+      "opsz" 48;
+  }
+
+  /* Normal width, for display type used at text sizes (names, card heads). */
+  .display-wide {
+    font-variation-settings:
+      "wdth" 100,
+      "opsz" 14;
+    letter-spacing: -0.01em;
+  }
+
+  /* Section headings.
+     Deliberately NOT fitted to the viewport. Fitting each line to the full
+     width means a short string has to be enormous to span the screen, so
+     "software" ends up twice the size of "Agriculture Records" and the page
+     reads as a wall of type. One honest responsive scale keeps the hierarchy
+     readable; edge-to-edge is reserved for the wordmark, where it is the
+     point. */
+  .heading-xl {
+    font-size: clamp(2.25rem, 5.6vw, 4.5rem);
+  }
+  .heading-lg {
+    font-size: clamp(1.875rem, 4.4vw, 3.5rem);
+  }
+
+  /* Edge-to-edge display line. The font-size is computed per string from its
+     character count (see fitVw in lib/fit.ts) so the words genuinely touch
+     both margins instead of floating in the middle of a wide screen. */
+  .bleed {
+    display: block;
+    white-space: nowrap;
+    width: 100%;
+  }
+
+  /* ── The dither ───────────────────────────────────────────────────────
+     1-bit halftone duotone, the reference's signature treatment.
+
+     Three stacked passes, and all three are needed:
+       1. the image, crushed to grayscale with contrast pushed hard
+       2. a blue layer in `color` blend mode   → the duotone
+       3. a fine dot grid in `overlay`         → the halftone screen
+
+     Applied to a wrapper, not the <img>, because ::before/::after on a
+     replaced element don't render. */
+  .dither {
+    position: relative;
+    overflow: hidden;
+    background-color: var(--color-page-2);
+    isolation: isolate;
+  }
+  .dither > img,
+  .dither > span > img,
+  .dither-src {
+    filter: grayscale(1) contrast(1.45) brightness(0.95);
+  }
+  .dither::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    background-color: var(--color-volt);
+    mix-blend-mode: color;
+  }
+  .dither::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    pointer-events: none;
+    opacity: 0.45;
+    mix-blend-mode: multiply;
+    background-image: radial-gradient(
+      circle at center,
+      #000 0.9px,
+      transparent 1.1px
+    );
+    background-size: 3px 3px;
+  }
+
+  /* A plate with no photograph yet: FLAT blue under the same halftone
+     screen. No gradient — a gradient here was doing nothing but filling
+     space, and soft colour ramps are the first thing that makes a dark page
+     look machine-made. Flat and screened reads as printed stock. */
+  .dither-field {
+    background-color: var(--color-volt);
+    background-image: radial-gradient(
+      circle at center,
+      rgba(0, 0, 0, 0.85) 0.9px,
+      transparent 1.1px
+    );
+    background-size: 3px 3px;
+  }
+
+  /* Media knocked out of type. The @supports guard matters: without it, a
+     browser that cannot clip a background to text renders transparent type
+     on a transparent background — an invisible headline rather than a plain
+     one. Written here rather than as a Tailwind arbitrary variant because
+     that variant silently emits nothing. */
+  .clip-text {
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+  }
+  @supports not (
+    (-webkit-background-clip: text) or (background-clip: text)
+  ) {
+    .clip-text {
+      -webkit-text-fill-color: currentColor;
+      color: currentColor;
+      background-image: none !important;
+    }
+  }
+
+  /* No `display` here. A custom utility in @layer utilities is emitted after
+     Tailwind's own, so `display: inline-block` would beat `hidden` and every
+     `hidden md:inline-block` link would stay visible on mobile. Callers add
+     `inline-block` themselves. */
+  .link-rule {
+    position: relative;
+  }
+  .link-rule::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -0.25em;
+    height: 1px;
+    width: 100%;
+    background-color: currentColor;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .link-rule:hover::after,
+  .link-rule:focus-visible::after {
+    transform: scaleX(1);
+  }
+
+  @keyframes marquee {
+    from {
+      transform: translate3d(0, 0, 0);
+    }
+    to {
+      transform: translate3d(-50%, 0, 0);
+    }
+  }
+  .marquee-track {
+    display: flex;
+    width: max-content;
+    animation: marquee var(--marquee-duration, 38s) linear infinite;
+  }
+  .marquee-host:hover .marquee-track {
+    animation-play-state: paused;
+  }
+
+  @keyframes blip {
+    0%,
+    100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.2;
+    }
+  }
+  .blip {
+    animation: blip 2.4s steps(1, end) infinite;
+  }
+}
