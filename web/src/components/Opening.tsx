@@ -112,15 +112,26 @@ export function Opening() {
         </>
       )}
 
-      <div className="px-6 py-16 md:px-12 md:py-20">
-        <motion.p
-          className="mx-auto max-w-[62ch] text-center leading-relaxed text-ink-2"
-          initial={reduced ? false : { opacity: 0, y: 14 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.9, delay: 0.4, ease: [0.16, 1, 0.3, 1] }}
-        >
-          {site.intro}
-        </motion.p>
+      {/* Two paragraphs, not one. The first is a plain statement of what
+          the company is and wants to be read on its own; the second is the
+          claim it supports. Run together they became a single long breath
+          and the label got lost inside it. Each rises on its own beat. */}
+      <div className="mx-auto max-w-[62ch] px-6 py-16 text-center md:px-12 md:py-20">
+        {site.intro.map((para, i) => (
+          <motion.p
+            key={i}
+            className={`leading-relaxed text-ink-2 ${i > 0 ? "mt-5" : ""}`}
+            initial={reduced ? false : { opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{
+              duration: 0.9,
+              delay: 0.4 + i * 0.1,
+              ease: [0.16, 1, 0.3, 1],
+            }}
+          >
+            {para}
+          </motion.p>
+        ))}
       </div>
 
       {/* ── Cover band ──────────────────────────────────────────────

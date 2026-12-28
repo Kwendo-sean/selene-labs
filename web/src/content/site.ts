@@ -154,9 +154,28 @@ export const site = {
    * The list stays late and concrete. An abstract claim about "systems and
    * spaces" is unfalsifiable on its own; the four places are what make it
    * mean anything, so the sentence is built to arrive at them.
+   *
+   * An array, because the label and the claim are two paragraphs. Run
+   * together they read as one long breath and "A product studio in
+   * Nairobi" stops being the plain statement of fact it is meant to be.
    */
-  intro:
-    "A product studio in Nairobi. We build software for the systems, spaces and communities that shape everyday life — from water networks and cooperative weighbridges to lecture halls and the city after dark.",
+  intro: [
+    "A product studio in Nairobi.",
+    "We build software for the systems, spaces and communities that shape everyday life — from water networks and cooperative weighbridges to lecture halls and the city after dark.",
+  ],
+
+  /**
+   * How the work starts, as two beats rather than one.
+   *
+   * These were hard-coded in Studio.tsx and run together into a single
+   * paragraph. They are two separate moves — understand the conditions,
+   * then build for them — and setting them as one sentence buried the
+   * turn between them.
+   */
+  method: [
+    "Our work begins with understanding the conditions on the ground: the people, the infrastructure, the constraints and the problems worth solving.",
+    "Then we design and build products that make those systems work better.",
+  ],
 
   /**
    * <head> only: meta description, OG, Twitter, JSON-LD.
