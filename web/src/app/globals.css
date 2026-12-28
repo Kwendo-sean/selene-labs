@@ -112,6 +112,24 @@
       "opsz" 48;
   }
 
+  /* The wordmark only.
+     Separate from .display because .display is shared with every section
+     heading: at 800 those become a wall, which is the thing the comment
+     above warns about and is still true of them.
+     The masthead is the exception. It sits over footage of cast bronze,
+     where everything on screen has mass — at 400 the type was the one thin
+     object in the frame and read as a caption laid on the video rather than
+     the thing the page opens with. Heavier needs slightly less compression
+     to stay legible, so wdth goes up with wght, and the tighter tracking
+     binds the letters into one object instead of ten. */
+  .wordmark {
+    font-weight: 800;
+    letter-spacing: -0.035em;
+    font-variation-settings:
+      "wdth" 88,
+      "opsz" 48;
+  }
+
   /* Normal width, for display type used at text sizes (names, card heads). */
   .display-wide {
     font-variation-settings:
