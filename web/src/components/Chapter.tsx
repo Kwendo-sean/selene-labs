@@ -14,9 +14,22 @@ import type { Project } from "@/content/site";
  * the cover does. Below it the plate and the specification sit side by side,
  * alternating which side the plate takes so the eye crosses the page as you
  * scroll — the thing that makes a sequence feel edited rather than listed.
+ *
+ * Every second chapter also inverts to ink. Five of these in a row on the
+ * page ground was four thousand pixels of the same spread, and crossing the
+ * page was not enough on its own to tell them apart. The ground does it at a
+ * glance: light, dark, light, dark, light, the way a book alternates recto
+ * and verso. Ink rather than more volt deliberately — volt is already the
+ * cover, the statement and the contact band, and a fourth blue block would
+ * have read as the page running out of ideas rather than as emphasis. It
+ * also suits the plates, which are blue duotones and are at their best on
+ * black.
  */
 export function Chapter({ project, n }: { project: Project; n: number }) {
   const flipped = n % 2 === 0;
+  // Tied to the same parity as the plate's side, so the two reinforce each
+  // other instead of setting up a second, competing rhythm.
+  const inverted = flipped;
   const reduced = useReducedMotion();
   const ref = useRef<HTMLElement>(null);
 
@@ -32,7 +45,9 @@ export function Chapter({ project, n }: { project: Project; n: number }) {
       id={`chapter-${project.index}`}
       data-chapter={n}
       ref={ref}
-      className="scroll-mt-20 border-t border-line px-6 py-16 md:px-12 md:py-24"
+      className={`scroll-mt-20 border-t px-6 py-16 md:px-12 md:py-24 ${
+        inverted ? "border-ink bg-ink text-page" : "border-line"
+      }`}
     >
       <Reveal variant="mask">
         <h2 className="display heading-xl">{project.name}</h2>
@@ -69,22 +84,38 @@ export function Chapter({ project, n }: { project: Project; n: number }) {
           }`}
         >
           <Reveal>
-            <dl className="flex flex-wrap gap-x-8 gap-y-2 border-b border-line pb-4">
+            <dl
+              className={`flex flex-wrap gap-x-8 gap-y-2 border-b pb-4 ${
+                inverted ? "border-page/25" : "border-line"
+              }`}
+            >
               <div className="flex gap-2">
-                <dt className="label">Idx</dt>
-                <dd className="label !text-ink tabular-nums">
+                <dt className={`label ${inverted ? "!text-page/55" : ""}`}>Idx</dt>
+                <dd className={`label tabular-nums ${inverted ? "!text-page" : "!text-ink"}`}>
                   {project.index}
                 </dd>
               </div>
               <div className="flex gap-2">
-                <dt className="label">Sector</dt>
-                <dd className="label !text-ink">{project.sector}</dd>
+                <dt className={`label ${inverted ? "!text-page/55" : ""}`}>Sector</dt>
+                <dd className={`label ${inverted ? "!text-page" : "!text-ink"}`}>
+                  {project.sector}
+                </dd>
               </div>
               <div className="flex gap-2">
-                <dt className="label">Status</dt>
-                <dd className="label flex items-center gap-1.5 !text-ink">
+                <dt className={`label ${inverted ? "!text-page/55" : ""}`}>Status</dt>
+                <dd
+                  className={`label flex items-center gap-1.5 ${
+                    inverted ? "!text-page" : "!text-ink"
+                  }`}
+                >
                   {project.status === "Live" ? (
-                    <span className="blip h-1.5 w-1.5 bg-volt" aria-hidden="true" />
+                    /* Volt on the page ground, page on ink. The dot has to
+                       read as a lit indicator, and volt at 0.07 luminance on
+                       near-black is not lit — it is another shadow. */
+                    <span
+                      className={`blip h-1.5 w-1.5 ${inverted ? "bg-page" : "bg-volt"}`}
+                      aria-hidden="true"
+                    />
                   ) : null}
                   {project.status}
                 </dd>
@@ -99,7 +130,11 @@ export function Chapter({ project, n }: { project: Project; n: number }) {
           </Reveal>
 
           <Reveal delay={0.14}>
-            <p className="mt-5 max-w-[48ch] leading-relaxed text-ink-2">
+            <p
+              className={`mt-5 max-w-[48ch] leading-relaxed ${
+                inverted ? "text-page/70" : "text-ink-2"
+              }`}
+            >
               {project.body}
             </p>
           </Reveal>
@@ -109,7 +144,9 @@ export function Chapter({ project, n }: { project: Project; n: number }) {
               href={project.href}
               target="_blank"
               rel="noopener noreferrer"
-              className="label link-rule mt-8 inline-block self-start py-3.5 !text-ink"
+              className={`label link-rule mt-8 inline-block self-start py-3.5 ${
+                inverted ? "!text-page" : "!text-ink"
+              }`}
             >
               {project.display} &#8599;
             </a>
