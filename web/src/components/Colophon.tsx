@@ -1,4 +1,4 @@
-import { site, projects } from "@/content/site";
+import { site, projects, people } from "@/content/site";
 import { FitLine } from "./FitLine";
 
 /**
@@ -56,12 +56,25 @@ export function Colophon() {
 
         <div>
           <p className="label mb-3">Contact</p>
-          <a
-            href={`mailto:${site.email}`}
-            className="label link-rule inline-block py-3.5 !text-ink"
-          >
-            {site.email}
-          </a>
+          {/* Everyone with a published address, not just the studio one.
+              Two people run this and a reader who already knows which of
+              them they want should not have to go through a shared inbox.
+              People without an address are skipped rather than listed
+              unlinked — a footer is not the place to advertise a gap. */}
+          <ul>
+            {people
+              .filter((person) => person.email)
+              .map((person) => (
+                <li key={person.name}>
+                  <a
+                    href={`mailto:${person.email}`}
+                    className="label link-rule inline-block py-3.5 !text-ink"
+                  >
+                    {person.email}
+                  </a>
+                </li>
+              ))}
+          </ul>
         </div>
 
         <p className="label md:text-right">

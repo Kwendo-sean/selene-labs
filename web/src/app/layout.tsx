@@ -70,7 +70,7 @@ const ogImage = {
 export const metadata: Metadata = {
   metadataBase: new URL(url),
   title: { default: title, template: `%s — ${site.name}` },
-  description: site.intro,
+  description: site.description,
   applicationName: site.name,
   // The products are named because they are what someone would search
   // for by name after hearing about one of them in the field.
@@ -89,7 +89,7 @@ export const metadata: Metadata = {
     type: "website",
     siteName: site.name,
     title,
-    description: site.intro,
+    description: site.description,
     url: `${url}/`,
     locale: "en_KE",
     images: [ogImage],
@@ -99,7 +99,7 @@ export const metadata: Metadata = {
     // is worse than a plain summary card. The image is the whole point.
     card: "summary_large_image",
     title,
-    description: site.intro,
+    description: site.description,
     images: [ogImage.url],
   },
   // No icons block: src/app/icon.png and src/app/apple-icon.png are file
@@ -158,7 +158,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
                   "@id": `${url}/#organization`,
                   name: site.name,
                   url: `${url}/`,
-                  description: site.intro,
+                  description: site.description,
                   slogan: site.statement,
                   // logo must be the square mark, not the OG card.
                   // Google renders it in knowledge panels at small sizes
@@ -200,7 +200,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
                   "@id": `${url}/#website`,
                   url: `${url}/`,
                   name: site.name,
-                  description: site.intro,
+                  description: site.description,
                   publisher: { "@id": `${url}/#organization` },
                   inLanguage: "en-KE",
                 },
@@ -209,7 +209,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
                   "@id": `${url}/#webpage`,
                   url: `${url}/`,
                   name: `${site.name} — AI product studio in ${site.city}`,
-                  description: site.intro,
+                  description: site.description,
                   isPartOf: { "@id": `${url}/#website` },
                   about: { "@id": `${url}/#organization` },
                   primaryImageOfPage: { "@id": `${url}/#card` },

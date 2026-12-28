@@ -37,7 +37,12 @@ export function Wordmark() {
   if (site.heroVideo) {
     return (
       <h1 className="display wordmark w-full overflow-hidden px-6 md:px-12">
-        <motion.span ref={ref} className="bleed text-onvolt" style={{ fontSize }} {...rise}>
+        <motion.span
+          ref={ref}
+          className="bleed wordmark-slip text-onvolt"
+          style={{ fontSize }}
+          {...rise}
+        >
           {word}
         </motion.span>
       </h1>

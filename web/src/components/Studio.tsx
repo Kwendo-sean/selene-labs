@@ -40,6 +40,15 @@ export function Studio() {
                 {person.role ? (
                   <p className="label mt-2">{person.role}</p>
                 ) : null}
+                {person.email ? (
+                  <a
+                    href={`mailto:${person.email}`}
+                    className="label link-rule mt-3 inline-block py-2 !text-ink"
+                  >
+                    {person.email}{" "}
+                    <span className="text-signal">&#8599;</span>
+                  </a>
+                ) : null}
               </div>
             </Reveal>
           ))}

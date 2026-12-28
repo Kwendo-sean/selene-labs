@@ -104,10 +104,18 @@ export type Person = {
   name: string;
   /** TODO(sean): roles. Rendered only when set — a name alone reads fine. */
   role?: string;
+  /**
+   * Rendered only when set, in the studio section and the footer. A name
+   * with no way to reach it is worse than a name on its own, because it
+   * looks like the link is broken rather than absent.
+   */
+  email?: string;
 };
 
 export const people: Person[] = [
-  { name: "Sean Kwendo" },
+  { name: "Sean Kwendo", email: "seankwendo23@gmail.com" },
+  // TODO(sean): Alfred's address. Nothing is guessed here — until it is
+  // filled in his name renders without a link, exactly as it does now.
   { name: "Alfred Muriu" },
 ];
 
@@ -123,8 +131,33 @@ export const site = {
    */
   statement: "We build software that works.",
 
+  /**
+   * The opening paragraph, and only that.
+   *
+   * It used to be the meta description as well, which is why it opened
+   * "Selene Labs is a product studio in Nairobi" — a sentence the reader
+   * does not need, because the name is the largest object on the screen
+   * directly above it. Search needs that sentence; the page does not. The
+   * two are now separate strings and each is written for its own reader.
+   *
+   * Ordered by what is hardest to claim. "Five products in the field" was
+   * the strongest line here and it was last; "real conditions" was doing
+   * the persuading and means nothing until the list arrives. So the list
+   * now IS the proof, and the thesis closes on the back of it.
+   */
   intro:
-    "Selene Labs is a product studio in Nairobi. We design and build AI software for real conditions — water networks, cooperative weighbridges, lecture halls, and the city at night. Five products in the field.",
+    "A product studio in Nairobi. Five products in the field — water networks, cooperative weighbridges, lecture halls, and the city at night. We build AI software for the conditions those places actually have.",
+
+  /**
+   * <head> only: meta description, OG, Twitter, JSON-LD.
+   *
+   * Front-loaded with the terms someone would search, because the tail is
+   * what gets cut. The old shared string ran to 205 characters and Google
+   * renders about 155, so a third of it was never seen — including the
+   * part that said what the company does.
+   */
+  description:
+    "Selene Labs is a product studio in Nairobi building AI software for real conditions — water networks, weighbridges, lecture halls, and the city at night.",
 
   /**
    * TODO(sean): the real booking link. Until this is replaced the CTA renders
