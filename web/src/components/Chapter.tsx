@@ -84,11 +84,10 @@ export function Chapter({ project, n }: { project: Project; n: number }) {
           }`}
         >
           <Reveal>
-            <dl
-              className={`flex flex-wrap gap-x-8 gap-y-2 border-b pb-4 ${
-                inverted ? "border-page/25" : "border-line"
-              }`}
-            >
+            {/* The one rule on the page that is not a hairline. It carries
+                the accent, so it has to have enough weight to be read as a
+                choice rather than as a border that went wrong. */}
+            <dl className="flex flex-wrap gap-x-8 gap-y-2 border-b-2 border-signal pb-4">
               <div className="flex gap-2">
                 <dt className={`label ${inverted ? "!text-page/55" : ""}`}>Idx</dt>
                 <dd className={`label tabular-nums ${inverted ? "!text-page" : "!text-ink"}`}>
@@ -109,13 +108,11 @@ export function Chapter({ project, n }: { project: Project; n: number }) {
                   }`}
                 >
                   {project.status === "Live" ? (
-                    /* Volt on the page ground, page on ink. The dot has to
-                       read as a lit indicator, and volt at 0.07 luminance on
-                       near-black is not lit — it is another shadow. */
-                    <span
-                      className={`blip h-1.5 w-1.5 ${inverted ? "bg-page" : "bg-volt"}`}
-                      aria-hidden="true"
-                    />
+                    /* Signal, on both grounds. This was volt, which on
+                       near-black is 1.5:1 — a shadow rather than a lit
+                       indicator. Red clears 4:1 on either ground, so the dot
+                       no longer has to change colour to stay visible. */
+                    <span className="blip h-1.5 w-1.5 bg-signal" aria-hidden="true" />
                   ) : null}
                   {project.status}
                 </dd>
@@ -148,7 +145,12 @@ export function Chapter({ project, n }: { project: Project; n: number }) {
                 inverted ? "!text-page" : "!text-ink"
               }`}
             >
-              {project.display} &#8599;
+              {project.display}{" "}
+              {/* The glyph takes the accent, the label keeps the ground's
+                  text colour — the link still reads as text, with a mark on
+                  it. The underline is currentColor, so it stays ink or page
+                  rather than following the arrow. */}
+              <span className="text-signal">&#8599;</span>
             </a>
           </Reveal>
         </div>

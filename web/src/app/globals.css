@@ -33,6 +33,20 @@
   --color-volt: #1a1aee;
   --color-volt-deep: #0000f2;
 
+  /* The third colour. Two were not enough: with only ink and volt, every
+     mark on the page was either the text colour or the ground colour, so
+     nothing could point at anything.
+
+     It is deliberately rationed to marks — a status dot, a rule under a
+     spec, the arrow on an outbound link. Red at this saturation takes over
+     the moment it is given area, and the page is not a warning.
+
+     RULE: signal never sits on volt. It measures 4.5:1 on page and 4.0:1 on
+     ink, but only 1.8:1 on the blue, where it turns to mud. On a volt ground
+     the accent is onvolt instead. No accent clears all three grounds — amber
+     and acid do clear volt, and fail on page. */
+  --color-signal: #e02020;
+
   /* The cover veil. Screening footage into the volt ground only lightens,
      so without this the blue has no shadow end and the white wordmark has
      nothing to bite against. Near-black blue rather than black, so it reads
