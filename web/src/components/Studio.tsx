@@ -1,5 +1,5 @@
 import { Reveal } from "./Reveal";
-import { people, site } from "@/content/site";
+import { people } from "@/content/site";
 
 
 /**
@@ -24,11 +24,19 @@ export function Studio() {
 
       <div className="mt-12 grid gap-10 md:grid-cols-12">
         <Reveal delay={0.08} className="md:col-span-5">
+          {/* The method, not the roster. What this section was missing was
+              any account of how the work actually starts — it went straight
+              from "we are a product studio" to two names. */}
           <p className="max-w-[52ch] leading-relaxed text-ink-2">
-            {site.name} is a product studio in {site.city}. We design, build
-            and run the work ourselves — nothing here was handed to a
-            subcontractor. The five products above are live, in the hands of
-            real users, and maintained by the same people who shipped them.
+            Our work begins with understanding the conditions on the ground:
+            the people, the infrastructure, the constraints, and the problems
+            worth solving. Then we design and build products that make those
+            systems work better.
+          </p>
+          <p className="mt-5 max-w-[52ch] leading-relaxed text-ink-2">
+            We do all of it ourselves. The five products above are live, in
+            the hands of real users, and maintained by the same two people
+            who shipped them.
           </p>
         </Reveal>
 

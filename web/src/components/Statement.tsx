@@ -5,13 +5,17 @@ import { Reveal } from "./Reveal";
 /**
  * The positioning, as a full-bleed electric blue block.
  *
- * On a navy page the only way to make a section feel like a different room
- * is to change the ground entirely — the reference alternates navy and blue
- * exactly this way. Each line is measured to the viewport, so all three
- * touch both margins and stack into a solid field of type.
+ * The only way to make a section feel like a different room is to change the
+ * ground entirely, so this one is full-bleed volt and the lines stack into a
+ * solid field of type.
+ *
+ * The lines come from site.statementLines. They used to be written here,
+ * while site.statement held a different sentence that fed the OG image alt
+ * and the JSON-LD slogan — so the headline a reader saw and the slogan a
+ * crawler read were two different claims. One source now.
  */
 export function Statement() {
-  const lines = ["We build", "software", "that works."];
+  const lines = site.statementLines;
 
   return (
     <section className="bg-volt px-6 py-20 md:px-12 md:py-28">
@@ -42,6 +46,15 @@ export function Statement() {
           </Reveal>
         ))}
       </div>
+
+      {/* The conclusion the three pillars are evidence for. Set in the
+          display face rather than as body copy so it closes the block
+          instead of trailing off it. */}
+      <Reveal delay={0.3}>
+        <p className="display mt-14 max-w-[26ch] text-[clamp(1.5rem,2.6vw,2.25rem)] text-onvolt">
+          {site.signoff}
+        </p>
+      </Reveal>
     </section>
   );
 }

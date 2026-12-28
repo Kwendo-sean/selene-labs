@@ -114,22 +114,33 @@ export type Person = {
 
 export const people: Person[] = [
   { name: "Sean Kwendo", email: "seankwendo23@gmail.com" },
-  // TODO(sean): Alfred's address. Nothing is guessed here — until it is
-  // filled in his name renders without a link, exactly as it does now.
-  { name: "Alfred Muriu" },
+  { name: "Alfred Muriu", email: "alfredmuriu19@gmail.com" },
 ];
+
+/**
+ * The positioning line, stored already broken for setting.
+ *
+ * Kept as lines rather than as one string because the statement block sets
+ * each on its own row, and `statement` below is built by joining these —
+ * previously the block hard-coded its own copy while site.statement held a
+ * different sentence, so the headline on the page and the slogan in the
+ * structured data had quietly drifted apart.
+ *
+ * Two lines, not three. At a fixed size a short last line leaves a hole,
+ * and "world." alone is six characters against "Built for" at nine.
+ */
+const STATEMENT_LINES = ["Built for the", "real world."] as const;
 
 export const site = {
   name: "Selene Labs",
   city: "Nairobi",
   country: "Kenya",
 
-  /**
-   * The positioning line. Drawn from what the five products have in common:
-   * LocBot works offline, WaterSense runs on live infrastructure, Agriculture
-   * Records works at the gate of a cooperative.
-   */
-  statement: "We build software that works.",
+  statementLines: STATEMENT_LINES,
+  statement: STATEMENT_LINES.join(" "),
+
+  /** The conclusion of the statement block, and the line the page signs off on. */
+  signoff: "Grounded in reality. Built to make a difference.",
 
   /**
    * The opening paragraph, and only that.
@@ -140,13 +151,12 @@ export const site = {
    * directly above it. Search needs that sentence; the page does not. The
    * two are now separate strings and each is written for its own reader.
    *
-   * Ordered by what is hardest to claim. "Five products in the field" was
-   * the strongest line here and it was last; "real conditions" was doing
-   * the persuading and means nothing until the list arrives. So the list
-   * now IS the proof, and the thesis closes on the back of it.
+   * The list stays late and concrete. An abstract claim about "systems and
+   * spaces" is unfalsifiable on its own; the four places are what make it
+   * mean anything, so the sentence is built to arrive at them.
    */
   intro:
-    "A product studio in Nairobi. Five products in the field — water networks, cooperative weighbridges, lecture halls, and the city at night. We build AI software for the conditions those places actually have.",
+    "A product studio in Nairobi. We build software for the systems, spaces and communities that shape everyday life — from water networks and cooperative weighbridges to lecture halls and the city after dark.",
 
   /**
    * <head> only: meta description, OG, Twitter, JSON-LD.
@@ -157,7 +167,7 @@ export const site = {
    * part that said what the company does.
    */
   description:
-    "Selene Labs is a product studio in Nairobi building AI software for real conditions — water networks, weighbridges, lecture halls, and the city at night.",
+    "Selene Labs is a product studio in Nairobi. We build software for the systems and spaces that shape everyday life — water networks, weighbridges, lecture halls.",
 
   /**
    * TODO(sean): the real booking link. Until this is replaced the CTA renders
@@ -237,7 +247,11 @@ export const site = {
   pillars: [
     {
       k: "01",
-      h: "Built for the field",
+      // Was "Built for the field". The statement above it in the same
+      // section now reads "Built for the real world", and two headings
+      // opening on the same three words a few inches apart read as a
+      // mistake rather than as a theme.
+      h: "No ideal conditions",
       p: "Weighbridges, water networks, lecture halls, cameras with no signal. The constraint comes first and the software is shaped around it.",
     },
     {
