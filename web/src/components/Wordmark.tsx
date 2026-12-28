@@ -23,42 +23,103 @@ import { site } from "@/content/site";
 export function Wordmark() {
   const reduced = useReducedMotion();
   const word = site.name.toUpperCase();
+  const [first, second] = word.split(" ");
+
   // The wordmark is the one place edge-to-edge is the point; just short
   // of the full width so it has air rather than jamming both margins.
-  const { ref, size } = useFitText(word, { fill: 0.94 });
-  const fontSize = size ? `${size}px` : fitVw(word, { fill: 0.94 });
+  const FILL = 0.94;
+  const line = useFitText(word, { fill: FILL });
+  const top = useFitText(first, { fill: FILL });
+  const bottom = useFitText(second, { fill: FILL });
 
-  const rise = {
-    initial: reduced ? false : { y: "104%" },
-    animate: { y: "0%" },
-    transition: { duration: 1.1, delay: 0.05, ease: [0.16, 1, 0.3, 1] },
-  } as const;
+  const px = (n: number | null, text: string) =>
+    n ? `${n}px` : fitVw(text, { fill: FILL });
+
+  const rise = (delay: number) =>
+    ({
+      initial: reduced ? false : { y: "104%" },
+      animate: { y: "0%" },
+      transition: { duration: 1.1, delay, ease: [0.16, 1, 0.3, 1] },
+    }) as const;
 
   if (site.heroVideo) {
+    /**
+     * One line on a wide screen, two stacked on a phone.
+     *
+     * Set as a single line at 390px the name came out around 60px tall in an
+     * 844px viewport — seven per cent of the screen, against twenty-six on a
+     * desktop. It stopped being the masthead and became a caption lying on
+     * the footage. Breaking it in two roughly quadruples the area without
+     * touching anything else.
+     *
+     * Each line is fitted on its own, so SELENE and LABS reach the same two
+     * margins at different sizes rather than sharing one size and leaving
+     * the shorter word hanging. That is the point of a measured setting.
+     *
+     * Three spans and not one, because the two layouts need different font
+     * sizes and a font size is not something a media query can derive. The
+     * hidden one measures nothing — useFitText bails when the box has no
+     * width — and re-measures when a resize crosses the breakpoint and
+     * reveals it.
+     *
+     * The visible spans are all aria-hidden and the name is carried once in
+     * an sr-only span, so a screen reader does not read it twice, and does
+     * not read it zero times when the branch it would have read is display:
+     * none.
+     */
     return (
-      <h1 className="display wordmark w-full overflow-hidden px-6 md:px-12">
-        <motion.span
-          ref={ref}
-          className="bleed wordmark-slip text-onvolt"
-          style={{ fontSize }}
-          {...rise}
-        >
-          {word}
-        </motion.span>
+      <h1 className="display wordmark w-full px-6 md:px-12">
+        <span className="sr-only">{site.name}</span>
+
+        <span aria-hidden="true" className="block md:hidden">
+          <span className="block overflow-hidden">
+            <motion.span
+              ref={top.ref}
+              className="bleed text-onvolt"
+              style={{ fontSize: px(top.size, first) }}
+              {...rise(0.05)}
+            >
+              {first}
+            </motion.span>
+          </span>
+          <span className="block overflow-hidden">
+            <motion.span
+              ref={bottom.ref}
+              className="bleed text-onvolt"
+              style={{ fontSize: px(bottom.size, second) }}
+              {...rise(0.17)}
+            >
+              {second}
+            </motion.span>
+          </span>
+        </span>
+
+        <span aria-hidden="true" className="hidden overflow-hidden md:block">
+          <motion.span
+            ref={line.ref}
+            className="bleed text-onvolt"
+            style={{ fontSize: px(line.size, word) }}
+            {...rise(0.05)}
+          >
+            {word}
+          </motion.span>
+        </span>
       </h1>
     );
   }
 
+  const fontSize = px(line.size, word);
+
   return (
     <h1 className="display wordmark overflow-hidden px-6 md:px-12">
       <motion.span
-        ref={ref}
+        ref={line.ref}
         className="clip-text bleed bg-cover bg-center bg-no-repeat text-ink"
         style={{
           fontSize,
           backgroundImage: site.heroImage ? `url(${site.heroImage})` : undefined,
         }}
-        {...rise}
+        {...rise(0.05)}
       >
         {word}
       </motion.span>

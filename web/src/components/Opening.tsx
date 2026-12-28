@@ -72,7 +72,13 @@ export function Opening() {
               inside this box so the nav and the name composite on top of it
               normally rather than screening into it too. */}
           <video
-            className="absolute inset-0 h-full w-full object-cover mix-blend-screen [filter:grayscale(1)_contrast(1.15)_brightness(0.95)]"
+            /* The footage is 16:9 and a phone is about 9:19.5, so object-cover
+               throws away most of the width. Centred, the slice it keeps is
+               the figure's arm and the subject's head sits off the right
+               edge. Biasing right and up puts the face back in the top half,
+               above the wordmark. Phones only — on a wide screen the whole
+               frame is already visible and centre is correct. */
+            className="absolute inset-0 h-full w-full object-cover object-[70%_35%] mix-blend-screen md:object-center [filter:grayscale(1)_contrast(1.15)_brightness(0.95)]"
             src={site.heroVideo!}
             poster={site.heroImage ?? undefined}
             autoPlay

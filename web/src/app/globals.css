@@ -41,16 +41,17 @@
      spec, the arrow on an outbound link. Red at this saturation takes over
      the moment it is given area, and the page is not a warning.
 
-     RULE: signal never CARRIES anything on volt. It measures 4.5:1 on page
-     and 4.0:1 on ink, but only 1.8:1 on the blue, so a dot or a label in it
-     there is unreadable and the accent becomes onvolt instead. No accent
-     clears all three grounds — amber and acid do clear volt, and fail on
-     page.
+     RULE: signal never sits on volt. It measures 4.5:1 on page and 4.0:1 on
+     ink, but only 1.8:1 on the blue, where it turns to mud. On a volt ground
+     the accent is onvolt instead. No accent clears all three grounds — amber
+     and acid do clear volt, and fail on page.
 
-     The cover wordmark's slip is the one place signal touches volt, and it
-     is exempt because it says nothing: it is an edge on type that already
-     carries 8.6:1 on its own, and hue alone is enough to see it. Read the
-     rule as being about marks that have to be legible, not about pixels. */
+     A misregistration slip on the cover wordmark was tried as an exception
+     and removed. The display face is condensed and heavy and the tracking
+     is -0.035em, so a horizontal offset large enough to see does not land
+     beside a stem — it lands in the gap before the next letter and fills it
+     top to bottom. On E, L and N it read as a divider rule, not as an edge.
+     Any future attempt needs looser tracking or a lighter cut. */
   --color-signal: #e02020;
 
   /* The cover veil. Screening footage into the volt ground only lightens,
@@ -156,26 +157,6 @@
       "opsz" 48;
   }
 
-  /* A plate slip on the cover wordmark: the red sits a fraction to the left
-     of the white, the way a second colour lands when the press is out of
-     register. The page already claims to be printed matter — halftone
-     screens, duotone plates, flat inks and no gradients — and this is the
-     one flaw that language has that the page was not using.
-
-     In em, not px. The wordmark is sized by measuring the string against
-     the viewport, so it runs from about 234px on a desktop to 60px on a
-     phone. A fixed offset that looks like a slip at 234px looks like a
-     second word at 60px.
-
-     Horizontal only. Offset on both axes reads as a drop shadow, which is
-     depth, and nothing else on this page has any.
-
-     Cover only: the still fallback fills the letterforms with the hero
-     image via background-clip, and a shadow behind clipped type renders
-     under the fill rather than beside it. */
-  .wordmark-slip {
-    text-shadow: -0.022em 0 0 var(--color-signal);
-  }
 
   /* Normal width, for display type used at text sizes (names, card heads). */
   .display-wide {
