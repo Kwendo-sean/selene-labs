@@ -72,13 +72,16 @@ export function Opening() {
               inside this box so the nav and the name composite on top of it
               normally rather than screening into it too. */}
           <video
-            /* The footage is 16:9 and a phone is about 9:19.5, so object-cover
-               throws away most of the width. Centred, the slice it keeps is
-               the figure's arm and the subject's head sits off the right
-               edge. Biasing right and up puts the face back in the top half,
-               above the wordmark. Phones only — on a wide screen the whole
-               frame is already visible and centre is correct. */
-            className="absolute inset-0 h-full w-full object-cover object-[70%_35%] mix-blend-screen md:object-center [filter:grayscale(1)_contrast(1.15)_brightness(0.95)]"
+            /* The footage is 16:9 and a phone is about 9:19.5, so cover scales
+               to the height and crops the width: a 390px viewport sees about
+               a quarter of the frame, and the vertical half of the value does
+               nothing because the full height is already in view. The figure
+               measures between 48% and 56% across depending where the push-in
+               has got to, so 55% keeps her centred over the whole loop. An
+               earlier 70% read as 'biased toward the subject' but means the
+               opposite — it anchors the frame's right edge, which pushed her
+               off to the left. Phones only; a wide screen shows it all. */
+            className="absolute inset-0 h-full w-full object-cover object-[55%_50%] mix-blend-screen md:object-center [filter:grayscale(1)_contrast(1.15)_brightness(0.95)]"
             src={site.heroVideo!}
             poster={site.heroImage ?? undefined}
             autoPlay
