@@ -43,13 +43,24 @@ a soft 404 that Google indexes as duplicate content.
 ## Every time after
 
 ```bash
-cd /tmp/selene-www && git pull --ff-only
+cd /tmp/selene-www
+git fetch origin deploy
+git reset --hard origin/deploy
 sudo rsync -a --delete /tmp/selene-www/ /srv/selene-www/ --exclude .git
 sudo chown -R www-data:www-data /srv/selene-www
 ```
 
-`--delete` is deliberate: without it, a file you removed from the site
-stays live forever and keeps being served and indexed.
+**`fetch` + `reset --hard`, never `git pull`.** Each CI run builds the
+export in a fresh `git init` and force-pushes it, so every build has
+unrelated history — there is no common ancestor, and both `git pull` and
+`git pull --ff-only` fail with "Need to specify how to reconcile
+divergent branches" on every deploy, not just occasionally. That history
+is correct for an artifact branch: it holds the current build, not a
+record of past ones. `reset --hard` says "match the remote exactly",
+which is what a web root wants.
+
+`--delete` on the rsync is deliberate too: without it, a file you removed
+from the site stays live forever and keeps being served and indexed.
 
 Save it as `/usr/local/bin/pull-www` and it becomes one command.
 
