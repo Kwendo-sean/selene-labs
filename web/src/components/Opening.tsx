@@ -25,35 +25,31 @@ export function Opening() {
     <nav
       className={[
         "grid grid-cols-2 items-center gap-4 border-b px-6 py-5 md:grid-cols-4 md:px-12",
-        onVideo ? "relative z-10 border-page/20" : "border-line",
+        onVideo ? "relative z-10 border-ink/15" : "border-line",
       ].join(" ")}
     >
       <a
         href="#index"
-        className={`label link-rule inline-block py-3.5 ${onVideo ? "!text-page" : "!text-ink"}`}
+        className="label link-rule inline-block py-3.5 !text-ink"
       >
         Work
       </a>
       <a
         href="#studio"
-        className={`label link-rule hidden py-3.5 md:inline-block ${
-          onVideo ? "!text-page" : "!text-ink"
-        }`}
+        className="label link-rule hidden py-3.5 md:inline-block !text-ink"
       >
         Studio
       </a>
       <span
         className={`label hidden text-center md:block md:text-left ${
-          onVideo ? "!text-page/70" : ""
+          onVideo ? "!text-ink-2" : ""
         }`}
       >
         {site.city} — {site.country}
       </span>
       <a
         href="#engage"
-        className={`label link-rule inline-block justify-self-end py-3.5 ${
-          onVideo ? "!text-page" : "!text-ink"
-        }`}
+        className="label link-rule inline-block justify-self-end py-3.5 !text-ink"
       >
         Contact
       </a>
@@ -63,7 +59,7 @@ export function Opening() {
   return (
     <section id="top" className="relative">
       {onVideo ? (
-        <div className="relative isolate flex min-h-svh flex-col overflow-hidden bg-black">
+        <div className="relative isolate flex min-h-svh flex-col overflow-hidden bg-page">
           <video
             className="absolute inset-0 h-full w-full object-cover"
             src={site.heroVideo!}
@@ -76,8 +72,13 @@ export function Opening() {
             // Decorative: the name over it carries the meaning.
             aria-hidden="true"
           />
-          {/* Flat, not a gradient — the page has no gradients anywhere. */}
-          <div aria-hidden className="absolute inset-0 bg-black/45" />
+          {/* A light wash, not a dark one. The footage runs from near-black to a
+              blown-out shaft of light, so blue type over a dark scrim would
+              vanish into the shaft at the same time as it reads in the
+              shadows. Washing the whole frame toward the page colour flattens
+              that range, so the blue holds everywhere. Flat, not a gradient —
+              the page has no gradients anywhere. */}
+          <div aria-hidden className="absolute inset-0 bg-page/68" />
 
           {nav}
 
