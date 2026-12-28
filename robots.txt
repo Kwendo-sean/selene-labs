@@ -1,0 +1,5 @@
+User-Agent: *
+Allow: /
+
+Host: https://selenos.world
+Sitemap: https://selenos.world/sitemap.xml
