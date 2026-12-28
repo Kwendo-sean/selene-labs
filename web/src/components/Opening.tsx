@@ -63,9 +63,16 @@ export function Opening() {
   return (
     <section id="top" className="relative">
       {onVideo ? (
-        <div className="relative isolate flex min-h-svh flex-col overflow-hidden bg-black">
+        <div className="relative isolate flex min-h-svh flex-col overflow-hidden bg-volt">
+          {/* The cover is a volt ground with the footage screened into it,
+              which is the same duotone the plates further down are printed in.
+              Earlier passes fought to make blue type legible over the raw
+              footage; the answer was that volt is a ground here as everywhere
+              else, and the type on it is onvolt. `isolate` keeps the blend
+              inside this box so the nav and the name composite on top of it
+              normally rather than screening into it too. */}
           <video
-            className="absolute inset-0 h-full w-full object-cover"
+            className="absolute inset-0 h-full w-full object-cover mix-blend-screen [filter:grayscale(1)_contrast(1.15)_brightness(0.95)]"
             src={site.heroVideo!}
             poster={site.heroImage ?? undefined}
             autoPlay
@@ -76,8 +83,10 @@ export function Opening() {
             // Decorative: the name over it carries the meaning.
             aria-hidden="true"
           />
-          {/* Flat, not a gradient — the page has no gradients anywhere. */}
-          <div aria-hidden className="absolute inset-0 bg-black/58" />
+          {/* Screen only ever lightens, so the duotone has no shadows of its
+              own to sit the type against. This veil puts them back. Flat, not
+              a gradient — the page has no gradients anywhere. */}
+          <div aria-hidden className="absolute inset-0 bg-cover-veil/30" />
 
           {nav}
 
