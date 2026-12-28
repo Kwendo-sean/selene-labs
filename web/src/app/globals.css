@@ -33,6 +33,12 @@
   --color-volt: #1a1aee;
   --color-volt-deep: #0000f2;
 
+  /* Type on the cover. The brand volt is a ground colour, and as type it
+     needs a light one: over the hero footage, whose wordmark band is deep
+     shadow at the median, it lands near 2:1. This is the same hue lifted
+     until it clears the dark — the cover is the one place it is used. */
+  --color-volt-lit: #5a6bff;
+
   /* Type on a blue ground. */
   --color-onvolt: #ffffff;
 
